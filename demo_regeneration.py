@@ -1,5 +1,5 @@
 from app.graph import build_graph
-
+from app.utils.output import save_rejection_log
 
 def main():
 
@@ -24,6 +24,9 @@ def main():
     print("\nThe workflow will start with an intentionally incorrect lesson.")
 
     final_state = graph.invoke(initial_state)
+    save_rejection_log(
+    final_state["rejection_log"]
+)
 
     print("\n" + "=" * 70)
     print("FINAL LESSON AFTER REGENERATION")

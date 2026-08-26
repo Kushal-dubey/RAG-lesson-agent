@@ -104,11 +104,11 @@ def regenerate_node(state: LessonState):
     )
 
     rejection_entry = {
-        "attempt": state["retry_count"] + 1,
-        "result": "FAIL",
-        "feedback": feedback,
-        "lesson_before_regeneration": state["lesson"],
-    }
+    "attempt": attempt,
+    "result": "FAIL",
+    "feedback": feedback,
+    "lesson_before_regeneration": state["lesson"],
+}
 
     return {
         "lesson": improved_lesson,
